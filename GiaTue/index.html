@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Falling Love Effect</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial;
+        }
+
+        /* Chữ neon */
+        .fall-text {
+            position: absolute;
+            top: -50px;
+            font-size: 28px;
+            color: #ff67d4;
+            text-shadow: 0 0 10px #ff67d4, 0 0 20px #ff67d4;
+            animation: fall linear forwards;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        /* Trái tim đỏ */
+        .heart {
+            color: red;
+            font-size: 35px;
+            position: absolute;
+            top: -40px;
+            animation: fall linear forwards;
+        }
+
+        /* Ảnh rơi xuống */
+        .fall-image {
+            position: absolute;
+            top: -120px;
+            width: 130px;
+            border-radius: 12px;
+            animation: fall linear forwards;
+        }
+
+        /* Animation rơi xuống */
+        @keyframes fall {
+            from { transform: translateY(-100px); opacity: 1; }
+            to { transform: translateY(110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    /* Danh sách chữ */
+    const textList = [
+        "Anh yêu bé", "Yêu em", "I love you", "Mãi yêu", "Thương em", "Anh Yêu Bé"
+    ];
+
+    /* Danh sách ảnh bạn chèn */
+    const imageList = [
+        "img1.jpg",
+        "img2.jpg",
+        "img3.jpg",
+        "img4.jpg"
+    ];
+
+    function randomX() {
+        return Math.random() * 100 + "vw";
+    }
+
+    /* Chữ rơi */
+    function spawnText() {
+        const t = document.createElement("div");
+        t.className = "fall-text";
+        t.textContent = textList[Math.floor(Math.random() * textList.length)];
+        t.style.left = randomX();
+        t.style.animationDuration = (3 + Math.random() * 4) + "s";
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 8000);
+    }
+
+    /* Trái tim rơi */
+    function spawnHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "❤";
+        h.style.left = randomX();
+        h.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 8000);
+    }
+
+    /* Ảnh rơi */
+    function spawnImage() {
+        const img = document.createElement("img");
+        img.className = "fall-image";
+        img.src = imageList[Math.floor(Math.random() * imageList.length)];
+        img.style.left = randomX();
+        img.style.animationDuration = (5 + Math.random() * 4) + "s";
+        document.body.appendChild(img);
+        setTimeout(() => img.remove(), 9000);
+    }
+
+    /* Tần suất rơi */
+    setInterval(spawnText, 120);
+    setInterval(spawnHeart, 300);
+    setInterval(spawnImage, 650);
+</script>
+</body>
+</html>
